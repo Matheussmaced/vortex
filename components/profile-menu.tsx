@@ -6,6 +6,9 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { setProfile, useProfile } from "@/lib/store";
 import { Avatar, KIDS_PROFILE, PROFILES } from "./avatar";
 
+// APK da demo, hospedado no Drive.
+const APK_URL = "https://drive.google.com/file/d/1N1AJJzwiieK9TWJ9NtHz44pdOUvqynmk/view";
+
 const item = "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs focus:bg-white/10 hover:bg-white/10";
 
 export function ProfileMenu() {
@@ -76,6 +79,9 @@ export function ProfileMenu() {
           <hr className="my-2 border-white/10" />
           <Link href="/planos" onClick={() => setOpen(false)} className={item}>Planos</Link>
           <Link href="/configuracoes" onClick={() => setOpen(false)} className={item}>Configurações</Link>
+          <a href={APK_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={item}>
+            Baixar demo na TV Box
+          </a>
           <Link href="/" onClick={() => setOpen(false)} className={item}>Sair do perfil</Link>
         </div>
       )}
