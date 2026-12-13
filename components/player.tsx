@@ -21,9 +21,9 @@ export function Player({ title, subtitle, image }: { title: string; subtitle: st
   const seek = (delta: number) => setTime((t) => Math.max(0, Math.min(DURATION, t + delta)));
 
   return (
-    <main className="fixed inset-0 flex flex-col justify-between bg-black">
+    <main className="player-screen fixed inset-0 flex flex-col justify-between bg-black">
       <Art src={image} className="opacity-70" />
-      <div className="relative flex items-center gap-4 bg-gradient-to-b from-black/80 p-6">
+      <div className="relative flex items-center gap-4 bg-gradient-to-b from-black/80 p-4 md:p-6">
         <button onClick={() => router.back()} aria-label="Voltar" className="chip bg-surface">←</button>
         <div>
           <p className="font-mono text-[0.65rem] text-accent">{subtitle}</p>
@@ -31,11 +31,11 @@ export function Player({ title, subtitle, image }: { title: string; subtitle: st
         </div>
       </div>
       <p className="relative text-center text-xs text-white/70">Reprodução simulada — sem vídeo no mock</p>
-      <div className="relative bg-gradient-to-t from-black/90 p-6">
+      <div className="relative bg-gradient-to-t from-black/90 p-4 md:p-6">
         <div className="mb-3 h-1 bg-white/20">
           <div className="h-full bg-accent" style={{ width: `${(time / DURATION) * 100}%` }} />
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           <button onClick={() => setPlaying(!playing)} data-autofocus className="btn bg-accent text-black">
             {playing ? "❚❚ Pausar" : "▶ Continuar"}
           </button>

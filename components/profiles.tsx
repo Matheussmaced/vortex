@@ -22,7 +22,7 @@ export function Profiles() {
     };
   }, [chosen, router]);
   return (
-    <div className="flex gap-6">
+    <div className="grid grid-cols-2 gap-4 md:flex md:gap-6">
       {PROFILES.map(({ name, hint }, i) => (
         <button
           key={name}

@@ -18,9 +18,9 @@ const LINKS = [
 export function Header() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-8 bg-bg/90 px-7 backdrop-blur">
+    <header className="sticky top-0 z-20 flex flex-wrap items-center gap-x-4 bg-bg/90 px-4 pt-2 backdrop-blur md:h-16 md:flex-nowrap md:gap-8 md:px-7 md:pt-0">
       <Logo />
-      <nav className="flex gap-6 text-[0.8rem]">
+      <nav className="order-last flex w-full gap-5 overflow-x-auto py-2 text-[0.8rem] whitespace-nowrap [scrollbar-width:none] md:order-none md:w-auto md:gap-6 md:py-0">
         {LINKS.map(([href, label]) => (
           <Link
             key={href}
@@ -31,7 +31,7 @@ export function Header() {
           </Link>
         ))}
       </nav>
-      <Link href="/buscar" aria-label="Buscar" className="ml-auto -mr-5 rounded-full px-3 py-1">
+      <Link href="/buscar" aria-label="Buscar" className="ml-auto md:-mr-5 rounded-full px-3 py-1">
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />

@@ -22,7 +22,7 @@ export function TrailerPlayer({ id }: { id: string }) {
   }, [id]);
 
   return (
-    <main className="fixed inset-0 flex flex-col bg-black">
+    <main className="player-screen fixed inset-0 flex flex-col bg-black">
       <div className="p-4">
         <button onClick={() => router.back()} data-autofocus className="chip bg-surface">← Voltar</button>
       </div>

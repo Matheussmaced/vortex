@@ -82,7 +82,7 @@ export function LivePlayer({ channel }: { channel: Channel }) {
   const toggle = () => (ref.current!.paused ? ref.current!.play().catch(() => {}) : ref.current!.pause());
 
   return (
-    <main className="fixed inset-0 flex flex-col justify-between bg-black">
+    <main className="player-screen fixed inset-0 flex flex-col justify-between bg-black">
       <video
         ref={ref}
         playsInline
@@ -93,7 +93,7 @@ export function LivePlayer({ channel }: { channel: Channel }) {
         className="absolute inset-0 size-full object-contain"
       />
 
-      <div className={`${overlay} flex items-center gap-4 bg-gradient-to-b from-black/80 p-6`}>
+      <div className={`${overlay} flex items-center gap-4 bg-gradient-to-b from-black/80 p-4 md:p-6`}>
         <button onClick={() => router.back()} aria-label="Voltar" className="chip bg-surface">←</button>
         <ChannelLogo channel={channel} className="h-10 w-16" />
         <div>
@@ -107,7 +107,7 @@ export function LivePlayer({ channel }: { channel: Channel }) {
         {status === "error" && "Este canal está sem sinal agora."}
       </p>
 
-      <div className={`${overlay} flex items-center gap-3 bg-gradient-to-t from-black/90 p-6`}>
+      <div className={`${overlay} flex items-center gap-3 bg-gradient-to-t from-black/90 p-4 md:p-6`}>
         {status === "error" ? (
           <button
             onClick={() => {

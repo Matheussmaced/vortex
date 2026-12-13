@@ -29,6 +29,11 @@ body {
   outline-offset: 1px;
 }
 
+/* Celular: a escala de TV ficaria minúscula, então o texto tem tamanho fixo. */
+@media (max-width: 767px) {
+  html { font-size: 15px; }
+}
+
 button {
   cursor: pointer;
 }
@@ -71,4 +76,16 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .splash *, .fade-in { animation: none !important; }
+}
+
+/* Celular em pé: o player gira para ocupar a tela deitada (como na Netflix).
+   Ao virar o aparelho, a regra deixa de valer e nada gira duas vezes. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .player-screen {
+    inset: 0 auto auto 100vw;
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: top left;
+    transform: rotate(90deg);
+  }
 }

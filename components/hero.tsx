@@ -5,13 +5,13 @@ import { ListButton } from "./list-button";
 
 export function Hero({ title, detail = false, trailer }: { title: Title; detail?: boolean; trailer?: string }) {
   return (
-    <section className="relative flex min-h-[21rem] items-center px-7 py-8">
+    <section className="relative flex min-h-[26rem] items-end px-4 pt-24 pb-4 md:min-h-[21rem] md:items-center md:px-7 md:py-8">
       <Art src={title.image} className="object-top" />
-      <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/75 to-transparent md:bg-gradient-to-r md:via-bg/80" />
       <div className="absolute inset-0 bg-gradient-to-t from-bg to-transparent to-40%" />
       <div className="relative max-w-[28rem]">
-        <h1 className="font-heading text-4xl leading-tight font-extrabold uppercase">{title.name}</h1>
-        <div className="my-3 flex items-center gap-3 text-xs">
+        <h1 className="font-heading text-2xl md:text-4xl leading-tight font-extrabold uppercase">{title.name}</h1>
+        <div className="my-3 flex flex-wrap items-center gap-3 text-xs">
           {title.rating && (
             <span className="rounded bg-ok px-1.5 py-0.5 font-bold text-black">★ {title.rating}</span>
           )}
@@ -23,7 +23,7 @@ export function Hero({ title, detail = false, trailer }: { title: Title; detail?
           {title.description}
         </p>
         <p className="mt-1 text-[0.7rem] text-muted">{title.genres.join(", ")}</p>
-        <div className="mt-4 flex gap-3">
+        <div className="mt-4 flex flex-wrap gap-2 md:gap-3">
           <Link href={`/assistir/${title.type}/${title.id}`} data-autofocus className="btn bg-accent text-black">
             ▶ Assistir
           </Link>

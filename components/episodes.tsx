@@ -9,7 +9,7 @@ export function Episodes({ id, episodes }: { id: string; episodes: Episode[] }) 
   const seasons = [...new Set(episodes.map((e) => e.season))];
   const [season, setSeason] = useState(seasons[0]);
   return (
-    <section className="px-7 pt-4">
+    <section className="px-4 pt-4 md:px-7">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h2 className="mr-3 font-heading text-sm font-bold">Temporadas</h2>
         {seasons.map((s) => (
@@ -18,13 +18,13 @@ export function Episodes({ id, episodes }: { id: string; episodes: Episode[] }) 
           </button>
         ))}
       </div>
-      <ul className="grid grid-cols-2 gap-3">
+      <ul className="grid gap-3 md:grid-cols-2">
         {episodes
           .filter((e) => e.season === season)
           .map((e) => (
             <li key={e.number}>
               <Link href={`/assistir/series/${id}?t=${e.season}&e=${e.number}`} className="flex h-full gap-3 rounded-lg bg-surface p-2">
-                <span className="relative aspect-video w-32 shrink-0 self-start overflow-hidden rounded bg-bg">
+                <span className="relative aspect-video w-28 shrink-0 md:w-32 self-start overflow-hidden rounded bg-bg">
                   <Art src={e.thumbnail} />
                 </span>
                 <span className="min-w-0">

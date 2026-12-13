@@ -12,9 +12,9 @@ export function Plans() {
   const chosen = PLANS.find((p) => p.id === current);
 
   return (
-    <div className="mx-auto max-w-[62rem] px-7 pt-6">
+    <div className="mx-auto max-w-[62rem] px-4 pt-6 md:px-7">
       <div className="text-center">
-        <h1 className="font-heading text-3xl font-bold">Escolha o seu plano</h1>
+        <h1 className="font-heading text-2xl font-bold md:text-3xl">Escolha o seu plano</h1>
         <p className="mt-1 text-xs text-muted">Cancele quando quiser. Valores de exemplo.</p>
         <div className="mt-4 inline-flex gap-1 rounded-full bg-surface p-1">
           {[false, true].map((option) => (
@@ -30,7 +30,7 @@ export function Plans() {
         </div>
       </div>
 
-      <ul className="mt-6 grid grid-cols-3 gap-4">
+      <ul className="mt-6 grid gap-5 md:grid-cols-3 md:gap-4">
         {PLANS.map((plan) => {
           const active = plan.id === current;
           return (

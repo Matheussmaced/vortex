@@ -29,7 +29,7 @@ export function Settings() {
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <div className="mx-auto max-w-[34rem] space-y-2 px-7 pt-6">
+    <div className="mx-auto max-w-[34rem] space-y-2 px-4 pt-6 md:px-7">
       <h1 className="mb-4 font-heading text-2xl font-bold">Configurações</h1>
       <Toggle id="splash" autoFocus />
       <Toggle id="muted" />

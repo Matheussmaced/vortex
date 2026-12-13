@@ -11,7 +11,7 @@ export function Search({ items }: { items: Item[] }) {
   const results = items.filter((i) => plain(i.name).includes(plain(query.trim()))).slice(0, 30);
   return (
     <>
-      <div className="px-7 pt-4">
+      <div className="px-4 pt-4 md:px-7">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}

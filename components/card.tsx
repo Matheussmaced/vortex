@@ -33,9 +33,9 @@ export function Card({
 
 export function Row({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="px-7 pt-4">
+    <section className="px-4 pt-4 md:px-7">
       <h2 className="mb-2 font-heading text-sm font-bold">{title}</h2>
-      <div className="grid grid-cols-5 gap-1">{children}</div>
+      <div className="grid grid-cols-2 gap-1 md:grid-cols-5">{children}</div>
     </section>
   );
 }

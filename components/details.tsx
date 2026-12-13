@@ -11,9 +11,9 @@ export async function Cast({ names }: { names: string[] }) {
   if (!names.length) return null;
   const cast = await getCast(names);
   return (
-    <section className="px-7 pt-5">
+    <section className="px-4 pt-5 md:px-7">
       <h2 className={heading}>Elenco</h2>
-      <ul className="flex flex-wrap gap-5">
+      <ul className="flex flex-wrap gap-3 md:gap-5">
         {cast.map(({ name, photo }) => (
           <li key={name} className="w-24 text-center">
             <span className="relative mx-auto block size-20 overflow-hidden rounded-full bg-surface">
@@ -38,9 +38,9 @@ export async function Cast({ names }: { names: string[] }) {
 export function Trailers({ ids }: { ids: string[] }) {
   if (!ids.length) return null;
   return (
-    <section className="px-7 pt-5">
+    <section className="px-4 pt-5 md:px-7">
       <h2 className={heading}>Trailers</h2>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {ids.map((id, i) => (
           <Link
             key={id}
@@ -69,9 +69,9 @@ export function Facts({ title }: { title: TitleDetails }) {
     ["Prêmios", title.awards],
   ].filter(([, value]) => value);
   return (
-    <section className="px-7 pt-5">
+    <section className="px-4 pt-5 md:px-7">
       <h2 className={heading}>Ficha técnica</h2>
-      <dl className="grid grid-cols-3 gap-3 rounded-lg bg-surface p-4">
+      <dl className="grid grid-cols-2 gap-3 rounded-lg md:grid-cols-3 bg-surface p-4">
         {facts.map(([label, value]) => (
           <div key={label}>
             <dt className="text-[0.65rem] text-muted">{label}</dt>

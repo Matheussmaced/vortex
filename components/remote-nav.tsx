@@ -21,6 +21,7 @@ export function RemoteNav() {
 
   // Ao trocar de tela, o foco vai para o destaque dela (espera o conteúdo chegar).
   useEffect(() => {
+    if (matchMedia("(pointer: coarse) and (max-width: 767px)").matches) return;
     let tries = 0;
     const timer = setInterval(() => {
       const target = visible().find((el) => el.hasAttribute("data-autofocus"));

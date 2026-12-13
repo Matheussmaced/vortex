@@ -11,13 +11,13 @@ export function ChannelsView({ channels }: { channels: Channel[] }) {
   const list = channels.filter((c) => category === "Todos" || c.category === category);
 
   return (
-    <div className="px-7 pt-4">
+    <div className="px-4 pt-4 md:px-7">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-heading text-2xl font-bold">Canais ao Vivo</h1>
           <p className="text-[0.7rem] text-muted">Sinais gratuitos, publicados pelas emissoras</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex max-w-full gap-2 overflow-x-auto p-1 whitespace-nowrap [scrollbar-width:none]">
           {CATEGORIES.map((c) => (
             <button key={c} onClick={() => setCategory(c)} className={`chip ${c === category ? "bg-accent text-black" : "bg-surface"}`}>
               {c}
@@ -26,12 +26,12 @@ export function ChannelsView({ channels }: { channels: Channel[] }) {
         </div>
       </div>
 
-      <section className="grid grid-cols-[2fr_3fr] overflow-hidden rounded-xl border border-white/10 bg-surface">
-        <div className="relative grid min-h-48 place-items-center bg-black/40">
+      <section className="grid overflow-hidden md:grid-cols-[2fr_3fr] rounded-xl border border-white/10 bg-surface">
+        <div className="relative grid min-h-40 md:min-h-48 place-items-center bg-black/40">
           <span className="absolute top-2 left-2 rounded-full bg-live px-2 text-[0.6rem] font-bold text-black">AO VIVO</span>
           <ChannelLogo key={selected.id} channel={selected} className="aspect-video w-3/5" />
         </div>
-        <div className="flex flex-col p-6">
+        <div className="flex flex-col p-4 md:p-6">
           <p className="font-mono text-[0.7rem] text-info">CH {selected.number} · {selected.category}</p>
           <h2 className="font-heading text-xl font-bold">{selected.name}</h2>
           <p className="mt-2 text-sm text-muted">{selected.about}</p>
@@ -42,7 +42,7 @@ export function ChannelsView({ channels }: { channels: Channel[] }) {
       </section>
 
       <h2 className="mt-5 mb-2 font-heading text-sm font-bold">Grade de Canais</h2>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid gap-2 md:grid-cols-3">
         {list.map((c, i) => (
           // focar mostra no destaque; OK abre em tela cheia
           <Link
